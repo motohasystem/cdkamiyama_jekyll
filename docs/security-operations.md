@@ -59,7 +59,7 @@ Googleカレンダー（公開ICS）┘                                         
 
 | 種類 | 固定方法 | 更新 |
 |---|---|---|
-| Ruby / Jekyll / gem | `Gemfile.lock`（Ruby 3.4.8） | Dependabot（毎週） |
+| Ruby / Jekyll / gem | `Gemfile.lock`（Ruby は 3.4 系の最新パッチ） | Dependabot（毎週） |
 | Python（取り込み） | `requirements.txt` | Dependabot（毎週） |
 | wrangler（デプロイ） | `package-lock.json` | Dependabot（毎週） |
 | GitHub Actions | メジャーバージョンのタグ | Dependabot（毎週） |

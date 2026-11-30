@@ -21,11 +21,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # ローカル（docker-compose）と同じ Ruby で揃える
+      # Ruby は 3.4 系の最新パッチを使う（新しいランナーでは最新パッチしか提供されないため、パッチまでは固定しない）
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4.8"
+          ruby-version: "3.4"
           bundler-cache: true
 
       - name: Set up Node.js
