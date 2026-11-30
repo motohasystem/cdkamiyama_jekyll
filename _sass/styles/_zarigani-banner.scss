@@ -1,0 +1,92 @@
+// ザリガニゲームスへのバナー（色・フォント・動きは https://zarigani.click/ のタイトル部分に合わせている）
+$zg-bg-deep: #0a0e1a;
+$zg-bg-water: #0d1929;
+$zg-cyan: #00f5d4;
+$zg-pink: #ff6b9d;
+$zg-yellow: #ffd93d;
+
+.home .zarigani-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+    width: 100%;
+    max-width: 400px;
+    // .home は flex（align-items: flex-start）なので、中央寄せは align-self で行う
+    align-self: center;
+    box-sizing: border-box;
+    margin: 2em 0 1em;
+    padding: 1.4em 1em 1.5em;
+    border: 2px solid $zg-cyan;
+    border-radius: 16px;
+    text-decoration: none;
+    background: radial-gradient(ellipse at 20% 20%, rgba($zg-cyan, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba($zg-pink, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, $zg-bg-deep 0%, $zg-bg-water 50%, #0f2035 100%);
+    box-shadow: 0 0 18px rgba($zg-cyan, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 30px rgba($zg-cyan, 0.45);
+    }
+
+    &__icon {
+        font-size: 2.8em;
+        line-height: 1;
+        animation: zg-wiggle 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 14px rgba($zg-pink, 0.5));
+    }
+
+    &__title {
+        font-family: "Dela Gothic One", sans-serif;
+        font-size: 1.9em;
+        line-height: 1.3;
+        letter-spacing: 0.05em;
+        background: linear-gradient(135deg, $zg-cyan 0%, $zg-pink 50%, $zg-yellow 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 0 12px rgba($zg-pink, 0.35));
+
+        @include mobile {
+            font-size: 1.5em;
+        }
+    }
+
+    &__desc {
+        margin-top: 0.3em;
+        font-size: 0.9em;
+        color: rgba(#fff, 0.85);
+    }
+
+    &__cta {
+        margin-top: 0.7em;
+        padding: 0.4em 1.5em;
+        border-radius: 999px;
+        background: linear-gradient(90deg, $zg-cyan, $zg-yellow);
+        color: $zg-bg-deep;
+        font-weight: bold;
+    }
+}
+
+@keyframes zg-wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+// 動きを減らす設定の人にはアニメーションを止める
+@media (prefers-reduced-motion: reduce) {
+    .home .zarigani-banner {
+        &__icon {
+            animation: none;
+        }
+
+        &,
+        &:hover {
+            transition: none;
+            transform: none;
+        }
+    }
+}
